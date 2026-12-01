@@ -1,0 +1,17 @@
+[workspace]
+name = "jupyter-codemirror-extras"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[dependencies]
+python = "3.12.*"
+nodejs = ">=20"
+jupyterlab = ">=4.4,<5"
+python-build = "*"
+hatchling = "*"
+
+[tasks]
+jlpm-install = "jlpm install"
+labextension = { cmd = "jlpm build:prod", depends-on = ["jlpm-install"] }
+# wheel in dist/
+build = { cmd = "python -m build --wheel --no-isolation", depends-on = ["labextension"] }

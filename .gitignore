@@ -1,0 +1,7 @@
+.pixi/
+node_modules/
+.yarn/
+lib/
+labextension/
+dist/
+*.tsbuildinfo

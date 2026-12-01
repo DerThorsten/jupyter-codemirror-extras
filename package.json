@@ -1,0 +1,39 @@
+{
+  "name": "jupyter-codemirror-extras",
+  "version": "0.1.0",
+  "description": "Extra CodeMirror editor features for JupyterLab and JupyterLite",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DerThorsten/jupyter-codemirror-extras.git"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build": "tsc && jupyter labextension build --development True .",
+    "build:prod": "tsc && jupyter labextension build ."
+  },
+  "dependencies": {
+    "@codemirror/language": "^6.0.0",
+    "@codemirror/lint": "^6.0.0",
+    "@codemirror/search": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "@jupyterlab/application": "^4.4.0",
+    "@jupyterlab/codemirror": "^4.4.0",
+    "@replit/codemirror-indentation-markers": "^6.5.0",
+    "@replit/codemirror-minimap": "^0.5.2"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "^4.4.0",
+    "@jupyterlab/core-meta": "^4.6.0",
+    "typescript": "~5.5.4"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "labextension"
+  }
+}
