@@ -7,6 +7,8 @@ Extra editor features for JupyterLab 4 and JupyterLite:
 - add a cursor above / below with Ctrl/Cmd-Alt-Up/Down
 - minimap in the file editor
 
+![file editor](https://raw.githubusercontent.com/DerThorsten/jupyter-codemirror-extras/main/screenshots/file-editor.png)
+
 ```
 pip install jupyter-codemirror-extras
 ```
