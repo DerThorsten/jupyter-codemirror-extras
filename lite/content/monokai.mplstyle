@@ -1,0 +1,19 @@
+# Monokai for matplotlib: plt.style.use("monokai.mplstyle")
+
+figure.facecolor: 272822
+savefig.facecolor: 272822
+axes.facecolor: 272822
+axes.edgecolor: 75715e
+axes.labelcolor: f8f8f2
+axes.titlecolor: f8f8f2
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.prop_cycle: cycler('color', ['66d9ef', 'a6e22e', 'f92672', 'fd971f', 'ae81ff', 'e6db74'])
+grid.color: 49483e
+text.color: f8f8f2
+xtick.color: f8f8f2
+ytick.color: f8f8f2
+legend.facecolor: 3e3d32
+legend.edgecolor: 75715e
+lines.linewidth: 2

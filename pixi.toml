@@ -9,9 +9,15 @@ nodejs = ">=20"
 jupyterlab = ">=4.4,<5"
 python-build = "*"
 hatchling = "*"
+pip = "*"
+jupyterlite-core = "*"
+jupyterlite-xeus = "*"
 
 [tasks]
 jlpm-install = "jlpm install"
 labextension = { cmd = "jlpm build:prod", depends-on = ["jlpm-install"] }
 # wheel in dist/
 build = { cmd = "python -m build --wheel --no-isolation", depends-on = ["labextension"] }
+# demo site in _site/: this extension from source plus jupyter-monokai-theme from PyPI
+lite-install = { cmd = "pip install . jupyter-monokai-theme", depends-on = ["labextension"] }
+lite = { cmd = "jupyter lite build --contents content --output-dir ../_site", cwd = "lite", depends-on = ["lite-install"] }

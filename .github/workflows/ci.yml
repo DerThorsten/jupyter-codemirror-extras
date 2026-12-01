@@ -18,6 +18,10 @@ jobs:
         with:
           name: dist
           path: dist
+      - run: pixi run lite
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
 
   publish:
     if: github.event_name == 'release'
@@ -32,3 +36,17 @@ jobs:
           name: dist
           path: dist
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  demo:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

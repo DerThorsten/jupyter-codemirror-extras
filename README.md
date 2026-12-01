@@ -13,12 +13,14 @@ pip install jupyter-codemirror-extras
 
 Each feature can be switched off in *Settings → Settings Editor → CodeMirror*.
 
-Demo: https://derthorsten.github.io/nicelite/
+Demo (together with [jupyter-monokai-theme](https://github.com/DerThorsten/jupyter-monokai-theme)):
+https://derthorsten.github.io/jupyter-codemirror-extras/lab/index.html?path=demo.ipynb
 
 ## Development
 
 ```
 pixi run build    # builds the labextension and a wheel in dist/
+pixi run lite     # builds the JupyterLite demo site in _site/
 ```
 
 ## Release
