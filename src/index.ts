@@ -7,34 +7,9 @@ import {
   IEditorExtensionRegistry
 } from '@jupyterlab/codemirror';
 import { highlightSelectionMatches } from '@codemirror/search';
-import { EditorSelection, Extension } from '@codemirror/state';
-import { Command, keymap } from '@codemirror/view';
+import { Extension } from '@codemirror/state';
 import { indentationMarkers } from '@replit/codemirror-indentation-markers';
 import { showMinimap } from '@replit/codemirror-minimap';
-
-/** Add a cursor on the line above / below every existing cursor. */
-const addCursor =
-  (forward: boolean): Command =>
-  view => {
-    const selection = view.state.selection;
-    const ranges = [...selection.ranges];
-    for (const range of selection.ranges) {
-      const moved = view.moveVertically(range, forward);
-      if (moved.head !== range.head) {
-        ranges.push(moved);
-      }
-    }
-    view.dispatch({
-      selection: EditorSelection.create(ranges, selection.mainIndex),
-      scrollIntoView: true
-    });
-    return true;
-  };
-
-const multiCursorKeymap = keymap.of([
-  { key: 'Mod-Alt-ArrowUp', run: addCursor(false) },
-  { key: 'Mod-Alt-ArrowDown', run: addCursor(true) }
-]);
 
 export const minimap: Extension = showMinimap.compute(['doc'], () => ({
   create: () => ({ dom: document.createElement('div') }),
@@ -80,12 +55,6 @@ const plugin: JupyterFrontEndPlugin<void> = {
       'highlightSelectionMatches',
       'Highlight selection matches',
       highlightSelectionMatches()
-    );
-    toggle(
-      registry,
-      'multiCursorKeys',
-      'Add cursor above/below with Ctrl/Cmd-Alt-Up/Down',
-      multiCursorKeymap
     );
     toggle(registry, 'minimap', 'Minimap (file editor)', minimap, true);
   }
