@@ -1,6 +1,6 @@
 {
   "name": "jupyter-codemirror-extras",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Extra CodeMirror editor features for JupyterLab and JupyterLite",
   "license": "BSD-3-Clause",
   "repository": {
